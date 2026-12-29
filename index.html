@@ -18,7 +18,7 @@ async function connect(){
     }
     if(!target.url){status.textContent='OurSpace is offline. Ask Bryant to start it, then try again.';retry.hidden=false;return;}
     const url=new URL(target.url);
-    if(url.protocol!=='https:'||!/^[-a-z0-9]+\.trycloudflare\.com$/.test(url.hostname)||url.username||url.password||url.port||!['','/'].includes(url.pathname)||url.search||url.hash)throw Error();
+    if(url.protocol!=='https:'||!(url.hostname==='ourspace.bkim-minpin.workers.dev'||/^[-a-z0-9]+\.trycloudflare\.com$/.test(url.hostname))||url.username||url.password||url.port||!['','/'].includes(url.pathname)||url.search||url.hash)throw Error();
     openLink.href=url.href;openLink.hidden=false;status.textContent='Opening our shared plan… If it cannot connect, the laptop may be offline. Return here and try again after it restarts.';
     location.replace(url.href);
   }catch(error){status.textContent='Could not check the connection. Try again in a moment.';retry.hidden=false;}
